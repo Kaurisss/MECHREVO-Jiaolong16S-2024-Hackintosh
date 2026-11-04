@@ -60,6 +60,15 @@ OpenCore 日志已关闭：`Misc → Debug` 中 `Target=0`、`AppleDebug=false`�
 
 使用 [NullMoth NVIDIA Driver](https://github.com/nullmoth/nvidia-macos-driver)。驱动需按项目说明在 macOS 中单独安装，EFI 中的相关配置与其配套使用。
 
+- 当前启动参数含 `nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth nvrmacpibl=1 nvfbhidpi=1`。
+- 驱动只能在进入 macOS 后用 NullMoth 安装器安装，安装器会自动加入 `NullMothSafe.efi` 及对应的 `Misc → Tools` 救援启动项。本 EFI 因此不含 `Tools` 目录，`Misc → Tools` 保持为空。
+
+### AMD 虚拟化支持
+
+- 使用 [ryzen-hypervisor.framework](https://github.com/OverlordDev/ryzen-hypervisor.framework) 的 `RyzenHV.kext`，在本机 AMD-V（SVM）上提供 `Hypervisor.framework` 支持。
+- 配套启动参数为 `rhv_enable_svm=1 rhv_allow_users=1`。
+- 内核扩展只覆盖内核侧，依赖 `Hypervisor.framework` 的软件还需按该项目说明在 macOS 中安装对应的用户态 shim。
+
 ### USB 映射与延迟
 
 - `USBToolBox.kext` 与本机定制的 `UTBMap.kext` 配套使用。
@@ -141,7 +150,7 @@ recovery-skip.sh
 
 1. 备份现有 EFI，保留可启动的恢复副本。
 2. 将本目录中的 `BOOT`、`OC` 放入启动盘的 `EFI` 目录，最终路径应为 `EFI/BOOT`、`EFI/OC`。
-3. 按 NullMoth 项目说明在 macOS 中安装 NVIDIA 驱动。
+3. 进入系统后按 NullMoth 项目说明安装 NVIDIA 驱动，救援启动项由安装器自动写入。
 4. 使用本机配置测试启动；其他机器或更换硬件后，需要重新核对 ACPI、USB 映射和设备配置。
 
 ## 相关项目
@@ -149,6 +158,7 @@ recovery-skip.sh
 - [OpCore Simplify](https://github.com/lzhoang2801/OpCore-Simplify)
 - [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
 - [NullMoth NVIDIA Driver](https://github.com/nullmoth/nvidia-macos-driver)
+- [ryzen-hypervisor.framework](https://github.com/OverlordDev/ryzen-hypervisor.framework)
 - [AirportItlwm / itlwm](https://github.com/laobamac/itlwm)
 - [USBToolBox](https://github.com/USBToolBox/tool)
 - [XhciNudge](https://github.com/MonkaKokosowa/XhciNudge)
