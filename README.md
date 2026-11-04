@@ -25,10 +25,11 @@
 | 功能 | 状态 | 说明 |
 | --- | --- | --- |
 | 图形启动菜单 | 已配置 | OpenCanopy + GoldenGate 主题 |
-| NVIDIA 独显 | 显示正常 | 使用 NullMoth NVIDIA Driver，显卡可识别，图形加速与系统动画正常；命令行查询未报告 Metal 支持 |
+| NVIDIA 独显 | 正常 | 使用 NullMoth NVIDIA Driver，显卡可识别，图形加速与系统动画正常；命令行查询与系统信息均报告支持 Metal 3 |
 | Wi-Fi | 正常 | 使用 `AirportItlwm.kext`，系统原生 Wi-Fi 菜单可用 |
 | 定位 | 正常 | 已实测定位功能 |
 | 蓝牙 | 正常 | 已测试连接 AirPods |
+| 隔空投送 | 不可用 | Intel 网卡限制，第三方驱动暂不支持隔空投送 |
 | USB | 正常 | 已定制端口映射，使用 `XhciNudge.kext` 解决原有明显延迟 |
 | 内置键盘 | 正常 | 已实测 |
 | 触控板 | 正常 | 已实测 |
@@ -36,7 +37,7 @@
 | 内置扬声器 | 正常 | 音频输出正常 |
 | 内置麦克风 | 正常 | 音频输入正常 |
 | 睡眠 | 正常 | 已实测 |
-| 有线耳机 | 未测试 | 待验证 |
+| 有线耳机 | 正常 | 已实测，音频输出正常 |
 | 有线网口 | 未测试 | 已配置 `RealtekRTL8111.kext`，暂未接网线测试 |
 | 摄像头 | 未测试 | 待验证 |
 
@@ -55,6 +56,14 @@
 主题图标、字体和标签位于 `OC/Resources`。更新 OpenCore 时，应同时使用对应版本的 OpenCanopy。参考 [OpenCore 图形菜单教程](https://sumingyd.github.io/OpenCore-Post-Install/cosmetic/gui.html)。
 
 OpenCore 日志已关闭：`Misc → Debug` 中 `Target=0`、`AppleDebug=false`、`ApplePanic=false`、`SysReport=false`。
+
+### 无线网卡与隔空投送
+
+本机无线为 Intel Wi-Fi 6 AX200 160MHz 加 Intel Wireless Bluetooth，使用 `AirportItlwm.kext`、`IntelBluetoothFirmware.kext` 与 `IntelBTPatcher.kext`。
+
+- Wi-Fi 连接、定位和蓝牙（已实测连接 AirPods）均正常，走系统原生无线与蓝牙菜单。
+- 隔空投送无法工作：该功能依赖苹果原生无线驱动栈，Intel 网卡的第三方驱动目前不提供支持。
+- 需要使用隔空投送，只能等驱动项目继续推进，或更换 macOS 原生支持的博通网卡。
 
 ### NVIDIA 显卡
 
@@ -79,7 +88,7 @@ OpenCore 日志已关闭：`Misc → Debug` 中 `Target=0`、`AppleDebug=false`�
 
 - Realtek ALC256 使用 `AppleALC.kext` 与 `SimpleHDA.kext`。
 - 当前启动参数为 `alcid=11`。
-- 已验证内置扬声器和麦克风；有线耳机待测试。
+- 已验证内置扬声器、麦克风和有线耳机。
 
 ### 键盘与触控板
 
