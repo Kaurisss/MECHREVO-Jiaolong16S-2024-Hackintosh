@@ -26,10 +26,10 @@
 | --- | --- | --- |
 | 图形启动菜单 | 已配置 | OpenCanopy + GoldenGate 主题 |
 | NVIDIA 独显 | 正常 | 使用 NullMoth NVIDIA Driver，显卡可识别，图形加速与系统动画正常；命令行查询与系统信息均报告支持 Metal 3 |
-| Wi-Fi | 正常 | 使用 `AirportItlwm.kext`，系统原生 Wi-Fi 菜单可用 |
+| Wi-Fi | 正常 | 使用 `ForbiddenItlwm.kext`，系统原生 Wi-Fi 菜单可用 |
 | 定位 | 正常 | 已实测定位功能 |
 | 蓝牙 | 正常 | 已测试连接 AirPods |
-| 隔空投送 | 不可用 | Intel 网卡限制，第三方驱动暂不支持隔空投送 |
+| 隔空投送 | 正常 | 由 `ForbiddenItlwm.kext` 与 `BTLEAdvFixup.kext` 提供，已实测 |
 | USB | 正常 | 已定制端口映射，使用 `XhciNudge.kext` 解决原有明显延迟 |
 | 内置键盘 | 正常 | 已实测 |
 | 触控板 | 正常 | 已实测 |
@@ -59,11 +59,11 @@ OpenCore 日志已关闭：`Misc → Debug` 中 `Target=0`、`AppleDebug=false`�
 
 ### 无线网卡与隔空投送
 
-本机无线为 Intel Wi-Fi 6 AX200 160MHz 加 Intel Wireless Bluetooth，使用 `AirportItlwm.kext`、`IntelBluetoothFirmware.kext` 与 `IntelBTPatcher.kext`。
+本机无线为 Intel Wi-Fi 6 AX200 160MHz 加 Intel Wireless Bluetooth，使用 `ForbiddenItlwm.kext`、`BTLEAdvFixup.kext` 与 `IntelBluetoothFirmware.kext`。
 
 - Wi-Fi 连接、定位和蓝牙（已实测连接 AirPods）均正常，走系统原生无线与蓝牙菜单。
-- 隔空投送无法工作：该功能依赖苹果原生无线驱动栈，Intel 网卡的第三方驱动目前不提供支持。
-- 需要使用隔空投送，只能等驱动项目继续推进，或更换 macOS 原生支持的博通网卡。
+- 隔空投送已可用：[ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) 在 AirportItlwm 基础上补回 AWDL，`BTLEAdvFixup.kext` 配合启动参数 `-btleadv` 修正蓝牙广播。
+- 该组合取代 `IntelBTPatcher.kext`，后者已从 EFI 中移除，请勿再启用。
 
 ### NVIDIA 显卡
 
@@ -168,6 +168,7 @@ recovery-skip.sh
 - [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
 - [NullMoth NVIDIA Driver](https://github.com/nullmoth/nvidia-macos-driver)
 - [ryzen-hypervisor.framework](https://github.com/OverlordDev/ryzen-hypervisor.framework)
+- [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm)
 - [AirportItlwm / itlwm](https://github.com/laobamac/itlwm)
 - [USBToolBox](https://github.com/USBToolBox/tool)
 - [XhciNudge](https://github.com/MonkaKokosowa/XhciNudge)
